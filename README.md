@@ -1,78 +1,121 @@
-# React + TypeScript + Vite
+# NexPix
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+NexPix is a responsive image and PDF productivity workspace built with React, TypeScript, and Vite. It includes a dashboard, tool areas, processing history, local preferences, theme controls, and responsive navigation.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Dashboard with usage-style statistics and popular tool shortcuts
+- Separate image and PDF tool areas
+- Processing history with search, filters, size summaries, and deletion controls
+- Configurable image format, quality, downloads, and history preferences
+- Light and dark themes
+- Responsive desktop and mobile navigation
+- Local browser storage for settings and history
+- Reusable UI, layout, upload, preview, download, and progress components
 
-## React Compiler
+The dashboard presents planned image and PDF actions such as compression, resizing, conversion, merging, and splitting. Individual processing integrations are implemented in stages under `src/features/`.
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+## Tech Stack
 
-Note: This will impact Vite dev & build performances.
-You can also try [the experimental native React Compiler support in plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md#rust-react-compiler) by using `compiler: true` in the plugin options instead of using the Babel plugin.
+- React 19
+- TypeScript 6
+- Vite 8
+- React Router 7
+- Tailwind CSS 4
+- Lucide React and React Icons
+- ESLint
 
-## Expanding the ESLint configuration
+## Getting Started
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+### Prerequisites
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+- Node.js 20 or newer
+- npm
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+### Installation
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+npm install
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+### Development
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+npm run dev
 ```
+
+Open the local URL printed by Vite, typically `http://localhost:5173`.
+
+### Production Build
+
+```bash
+npm run build
+```
+
+Preview the production output locally:
+
+```bash
+npm run preview
+```
+
+## Available Scripts
+
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the Vite development server |
+| `npm run build` | Run the TypeScript project build and create the production bundle |
+| `npm run lint` | Run ESLint across the project |
+| `npm run preview` | Serve the production build locally |
+
+## Application Routes
+
+| Route | Page |
+| --- | --- |
+| `/dashboard` | Main workspace dashboard |
+| `/image` | Image tools |
+| `/pdf` | PDF tools |
+| `/history` | Processing history |
+| `/settings` | Local application preferences |
+| `/about` | About NexPix |
+
+The root URL redirects to `/dashboard`.
+
+## Project Structure
+
+```text
+src/
+├── components/
+│   ├── common/       # Shared file and UI helpers
+│   ├── dashboard/    # Dashboard sections and cards
+│   ├── layout/       # App shell, sidebar, topbar, and footer
+│   └── ui/           # Reusable interface components
+├── config/           # Navigation and tool configuration
+├── features/
+│   ├── file/         # Shared file feature types and components
+│   ├── image/        # Image tool feature modules
+│   └── pdf/          # PDF tool feature modules
+├── hooks/            # Shared React hooks
+├── pages/            # Route-level pages
+├── routes/           # Application route definitions
+├── services/         # Download, image, and PDF service modules
+├── store/            # Local application state
+├── styles/           # Theme, global, and animation styles
+├── types/            # Shared TypeScript types
+└── utils/            # Validation, formatting, and download helpers
+```
+
+## Data and Preferences
+
+NexPix stores client-side preferences and history in browser `localStorage` under:
+
+- `nexpix_settings`
+- `nexpix_history`
+
+No backend or external account is required for the current interface.
+
+## Development Notes
+
+- The React Compiler is enabled through the Vite plugin configuration.
+- Tailwind CSS 4 is integrated through the Vite plugin.
+- Theme and layout styles are driven by shared variables in `src/styles/`.
+- Run `npm run lint` and `npm run build` before submitting changes.
